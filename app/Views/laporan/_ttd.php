@@ -1,0 +1,2 @@
+<?php if ($cetak): ?><div class="ttd"><div>Mengetahui,<br>Kepala Sekolah<div class="ruang"></div><strong><?= e(setelan('kepala_sekolah', '........................')) ?></strong><br>NIP <?= e(setelan('nip_kepala', '-')) ?></div>
+<div><?= e(setelan('kota')) ?>, <?= e(tgl(date('Y-m-d'))) ?><br>Bendahara<div class="ruang"></div><strong><?= e(setelan('bendahara', '........................')) ?></strong><br>NIP <?= e(setelan('nip_bendahara', '-')) ?></div></div><?php endif ?>

@@ -1,0 +1,6 @@
+<div class="judul"><h1>Disposisi</h1></div>
+<form class="saring" method="get"><input type="hidden" name="p" value="disposisi"><label class="isian"><span>Status</span><select name="status"><?= opsi(['Berjalan' => 'Berjalan', 'Selesai' => 'Selesai'], $status, 'Semua') ?></select></label><button class="tombol">Terapkan</button></form>
+<div class="kartu tanpa-tepi gulir"><table><thead><tr><th>Surat</th><th>Diteruskan ke</th><th>Instruksi</th><th>Batas</th><th>Status</th></tr></thead><tbody>
+<?php foreach ($baris as $b): ?><tr><td><a href="<?= e(url('surat_masuk', 'detail', ['id' => $b['surat_masuk_id']])) ?>"><?= e($b['perihal']) ?></a><small class="redup blok"><?= e($b['pengirim']) ?>, <?= e($b['no_surat']) ?></small></td><td><?= e($b['pegawai']) ?></td><td><?= e($b['instruksi']) ?></td><td class="rapat"><?= e(tgl($b['batas_waktu'], true)) ?><?= $b['status'] !== 'Selesai' && $b['batas_waktu'] && $b['batas_waktu'] < date('Y-m-d') ? ' <span class="lencana bahaya">Terlambat</span>' : '' ?></td><td><?= lencana($b['status']) ?></td></tr><?php endforeach ?>
+<?php if (!$baris): ?><tr><td colspan="5" class="kosong">Tidak ada disposisi. Disposisi dibuat dari halaman surat masuk.</td></tr><?php endif ?>
+</tbody></table></div>

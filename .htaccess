@@ -1,0 +1,11 @@
+# Dipakai bila seluruh folder ditaruh di htdocs/public_html.
+# Semua permintaan diarahkan ke public/ sehingga kode, konfigurasi, dan berkas tidak bisa diakses langsung.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^public/ - [L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
