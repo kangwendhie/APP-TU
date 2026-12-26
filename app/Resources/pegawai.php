@@ -1,0 +1,31 @@
+<?php
+return [
+    'tabel' => 'pegawai', 'satuan' => 'pegawai', 'detail' => true, 'impor' => true,
+    'urut' => 't.nama', 'cari' => ['t.nama', 't.nip', 't.jabatan'],
+    'kolom' => ['nama' => 'Nama', 'nip' => 'NIP', 'jenis' => 'Jenis', 'jabatan' => 'Jabatan', 'status_kepegawaian' => 'Kepegawaian', 'no_hp' => 'No. HP', 'status' => ['Status', 'lencana']],
+    'saring' => [
+        'status' => ['Status', 't.status', ['Aktif' => 'Aktif', 'Nonaktif' => 'Nonaktif'], 'Aktif'],
+        'jenis' => ['Jenis', 't.jenis', ['Guru' => 'Guru', 'Tenaga Kependidikan' => 'Tenaga Kependidikan']],
+    ],
+    'isian' => [
+        '#1' => 'Data diri',
+        'nama' => ['label' => 'Nama lengkap dan gelar', 'wajib' => true, 'maks' => 100],
+        'nik' => ['label' => 'NIK', 'pola' => '/^\d{16}$/', 'pesan' => 'NIK harus 16 angka.'],
+        'jk' => ['label' => 'Jenis kelamin', 'tipe' => 'pilih', 'wajib' => true, 'pilihan' => ['L' => 'Laki-laki', 'P' => 'Perempuan']],
+        'tempat_lahir' => ['label' => 'Tempat lahir', 'maks' => 60],
+        'tanggal_lahir' => ['label' => 'Tanggal lahir', 'tipe' => 'tanggal'],
+        'no_hp' => ['label' => 'No. HP', 'maks' => 20],
+        'email' => ['label' => 'Email', 'tipe' => 'email', 'maks' => 100],
+        'alamat' => ['label' => 'Alamat', 'tipe' => 'teks'],
+        '#2' => 'Kepegawaian',
+        'nip' => ['label' => 'NIP', 'unik' => true, 'maks' => 30],
+        'nuptk' => ['label' => 'NUPTK', 'maks' => 30],
+        'jenis' => ['label' => 'Jenis', 'tipe' => 'pilih', 'wajib' => true, 'pilihan' => ['Guru' => 'Guru', 'Tenaga Kependidikan' => 'Tenaga Kependidikan']],
+        'jabatan' => ['label' => 'Jabatan / mata pelajaran', 'maks' => 80],
+        'status_kepegawaian' => ['label' => 'Status kepegawaian', 'tipe' => 'pilih', 'pilihan' => ['PNS' => 'PNS', 'PPPK' => 'PPPK', 'GTY/PTY' => 'GTY/PTY', 'GTT/PTT' => 'GTT/PTT', 'Honorer' => 'Honorer']],
+        'golongan' => ['label' => 'Pangkat / golongan', 'maks' => 20],
+        'pendidikan' => ['label' => 'Pendidikan terakhir', 'maks' => 80],
+        'tmt' => ['label' => 'Mulai bertugas (TMT)', 'tipe' => 'tanggal'],
+        'status' => ['label' => 'Status', 'tipe' => 'pilih', 'wajib' => true, 'bawaan' => 'Aktif', 'pilihan' => ['Aktif' => 'Aktif', 'Nonaktif' => 'Nonaktif']],
+    ],
+];
